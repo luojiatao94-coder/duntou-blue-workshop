@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN" data-type="service" data-radius="sharp" data-buttons="solid" data-motion="quiet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2ebdd">
+  <meta name="workshop-version" content="">
+  <meta name="description" content="亲手织布、浸染、晾晒，给蓝布搭配纹样，再把作品做成一张明信片。">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="other">
+  <meta property="og:title" content="墩头蓝织染工坊">
+  <meta property="og:description" content="从一道纬线开始，织出一块布，染蓝并搭配纹样，制成自己的明信片。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/loom-reference.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/workshop-mark.png" type="image/png">
+  <link rel="stylesheet" href="/assets/motion/motion.css">
+  <link rel="stylesheet" href="/style.css">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script type="module" src="/assets/motion/motion.js"></script>
+  <script type="module" src="/assets/moments/moments.js"></script>
+  <script type="module" src="/app.js"></script>
+  <title>墩头蓝织染工坊</title>
+</head>
+<body>
+  <!-- Culture workshop, service. Screen-by-screen CSS grid with cotton and indigo tokens,
+       local Chinese serif and sans, and the reference photograph's once-only reveal. -->
+  <header class="nav masthead">
+    <div class="wrap nav__bar masthead-inner">
+      <a class="skip-link" href="#top">跳到主内容</a>
+      <a class="brand nav__logo" href="/" aria-label="墩头蓝，回到工坊首页">
+        <span class="woven-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        墩头蓝
+      </a>
+      <nav class="workshop-nav" aria-label="织染工序">
+        <button type="button" class="step-link" data-step="weave" aria-current="step">织布</button>
+        <button type="button" class="step-link" data-step="dye" aria-disabled="true">染坊</button>
+        <button type="button" class="step-link" data-step="yard" aria-disabled="true">晒场</button>
+        <button type="button" class="step-link" data-step="pattern" aria-disabled="true">纹样搭配</button>
+        <button type="button" class="step-link" data-step="card" aria-disabled="true">明信片</button>
+        <button type="button" class="step-link" data-step="studio" aria-disabled="true">文创设计</button>
+      </nav>
+      <button class="text-button knowledge-launch" id="knowledge-launch" type="button" aria-haspopup="dialog" aria-controls="knowledge-box">
+        <img src="/assets/knowledge-pouch.png" width="25" height="25" alt="">
+        知识盲盒
+      </button>
+    </div>
+  </header>
+
+  <main id="top" tabindex="-1">
+    <section class="hero" data-enter aria-labelledby="workshop-title">
+      <div class="wrap">
+        <div class="hero-text hero-grid grid">
+          <div class="intro">
+            <p class="eyebrow"><span></span> 广东河源 · 和平墩头</p>
+            <h1 id="workshop-title" data-enter-whole>织一块布</h1>
+            <p class="pull-quote" id="stage-lead">一道纬线，一行织纹。</p>
+            <p class="intro-copy" id="stage-intro">选一色纬线，每次织入一行。织满后，把自己的布带进染坊。</p>
+            <fieldset class="yarn-choice" id="yarn-choice">
+              <legend>纬线颜色</legend>
+              <div class="yarn-options">
+                <label><input type="radio" name="yarn" value="cotton" checked><span class="yarn-dot cotton"></span> 原棉白</label>
+                <label><input type="radio" name="yarn" value="indigo"><span class="yarn-dot indigo"></span> 靛蓝线</label>
+              </div>
+            </fieldset>
+            <section id="process-gestures" class="dye-gestures" aria-labelledby="process-gesture-title" hidden>
+              <div class="gesture-header">
+                <h2 id="process-gesture-title">单手织布</h2>
+                <button type="button" class="text-button" aria-controls="process-gesture-preview"
+                        aria-expanded="false" aria-describedby="process-gesture-status">开启摄像头</button>
+              </div>
+              <div class="gesture-steps" role="group" aria-label="手势动作">
+                <span data-process-action="throw">横向拨梭</span>
+                <span data-process-action="press">下压纬线</span>
+                <span data-process-action="confirm">张手确认</span>
+                <span data-process-action="spread" hidden>向外展开</span>
+                <span data-process-action="raise" hidden>上抬挂布</span>
+              </div>
+              <p class="gesture-status" id="process-gesture-status" role="status"></p>
+              <div class="gesture-preview" id="process-gesture-preview" hidden>
+                <div class="gesture-camera">
+                  <video muted playsinline aria-label="镜像摄像头预览"></video>
+                  <span class="gesture-cursor" aria-hidden="true" hidden></span>
+                  <span class="gesture-cursor" aria-hidden="true" hidden></span>
+                </div>
+                <div class="process-camera-options">
+                  <p class="gesture-privacy">画面仅在当前浏览器处理。</p>
+                  <label><input type="checkbox" checked> 织机声</label>
+                </div>
+              </div>
+            </section>
+            <div class="batch-choice" id="batch-choice" hidden>
+              <div class="batch-row">
+                <label for="batch-count">布匹数量</label>
+                <div class="batch-number">
+                  <input type="number" id="batch-count" min="1" max="8" step="1" value="1"
+                         inputmode="numeric" aria-describedby="batch-hint" required>
+                  <span aria-hidden="true">条</span>
+                </div>
+                <button class="text-button" id="reset-dye" type="button" hidden>重新浸染</button>
+              </div>
+              <p class="batch-hint" id="batch-hint">可填写 1 至 8 条，同批布使用你织好的布纹。</p>
+            </div>
+            <div id="dye-preview" class="dye-preview" hidden>
+              <div class="dye-preview-line">
+                <span class="dye-chip" id="dye-preview-color" aria-hidden="true"></span>
+                <div>
+                  <p class="dye-preview-title" id="dye-preview-title">当前布色</p>
+                  <p class="dye-preview-details" id="dye-preview-details">色深 0%</p>
+                </div>
+              </div>
+              <ol class="dye-samples" id="dye-samples" aria-label="每次浸染的色样" hidden></ol>
+            </div>
+            <div id="dye-gestures" class="dye-gestures" role="region" aria-labelledby="gesture-title" hidden>
+              <div class="gesture-header">
+                <h2 id="gesture-title">手势染布</h2>
+                <button type="button" class="text-button" aria-controls="gesture-preview"
+                        aria-expanded="false" aria-describedby="gesture-status" disabled>开启摄像头</button>
+              </div>
+              <div class="gesture-steps" role="group" aria-label="手势动作">
+                <span data-gesture-action="dip"><b aria-hidden="true">↓</b> 下压浸布</span>
+                <span data-gesture-action="lift"><b aria-hidden="true">↑</b> 上抬提布</span>
+              </div>
+              <p class="gesture-status" id="gesture-status" role="status">可选择开启摄像头，也可直接使用操作台。</p>
+              <div class="gesture-preview" id="gesture-preview" hidden>
+                <div class="gesture-camera">
+                  <video muted playsinline aria-label="镜像摄像头预览"></video>
+                  <span class="gesture-cursor" aria-hidden="true" hidden></span>
+                </div>
+                <p class="gesture-privacy">画面仅在当前浏览器处理。</p>
+              </div>
+            </div>
+            <div id="motif-library" class="motif-library" role="region" aria-labelledby="motif-title" hidden>
+              <div class="motif-library-head">
+                <h2 id="motif-title">纹样库</h2>
+                <div class="motif-categories" role="group" aria-label="纹样分类">
+                  <button type="button" data-motif-group="basic" aria-pressed="true">基础图形</button>
+                  <button type="button" data-motif-group="special" aria-pressed="false">特定纹样</button>
+                </div>
+              </div>
+              <div class="motif-palette" id="motif-palette"></div>
+              <p class="motif-limit" id="motif-limit" role="status" hidden></p>
+            </div>
+            <div class="reference" data-moment="picture-develops">
+              <img id="reference" src="/assets/loom-reference.jpg?v=2" width="1080" height="1440"
+                   alt="院落檐下的木织机和搭在机架上的靛蓝布">
+            </div>
+            <div id="studio-options" class="studio-options" role="region" aria-labelledby="studio-options-title" hidden>
+              <h2 id="studio-options-title">选择样机</h2>
+              <div class="studio-picker" role="group" aria-label="产品款式">
+                <button type="button" class="studio-sample" data-studio-product="tote" aria-pressed="true">
+                  <canvas width="220" height="166" aria-hidden="true" hidden></canvas><span>手提袋</span>
+                </button>
+                <button type="button" class="studio-sample" data-studio-product="notebook" aria-pressed="false">
+                  <canvas width="220" height="166" aria-hidden="true" hidden></canvas><span>笔记本</span>
+                </button>
+                <button type="button" class="studio-sample" data-studio-product="fan" aria-pressed="false">
+                  <canvas width="220" height="166" aria-hidden="true" hidden></canvas><span>团扇</span>
+                </button>
+                <button type="button" class="studio-sample" data-studio-product="folding" aria-pressed="false">
+                  <canvas width="220" height="166" aria-hidden="true" hidden></canvas><span>折扇</span>
+                </button>
+                <button type="button" class="studio-sample" data-studio-product="bookmark" aria-pressed="false">
+                  <canvas width="220" height="166" aria-hidden="true" hidden></canvas><span>书签</span>
+                </button>
+                <button type="button" class="studio-sample" data-studio-product="shoulder" aria-pressed="false">
+                  <canvas width="220" height="166" aria-hidden="true" hidden></canvas><span>肩背包</span>
+                </button>
+                <button type="button" class="studio-sample" data-studio-product="drawstring" aria-pressed="false">
+                  <canvas width="220" height="166" aria-hidden="true" hidden></canvas><span>束口包</span>
+                </button>
+                <button type="button" class="studio-sample" data-studio-product="bow" aria-pressed="false">
+                  <canvas width="220" height="166" aria-hidden="true" hidden></canvas><span>蝴蝶结包</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="workshop" aria-label="织染操作台">
+            <div class="stage">
+              <div class="stage-header">
+                <div class="stage-label" id="stage-label">织布机</div>
+                <div class="stage-count" id="stage-count">0 / 12 行</div>
+              </div>
+              <div class="stage-view" id="stage-view">
+                <canvas id="loom" class="drawing" width="960" height="632" aria-hidden="true"></canvas>
+                <canvas id="scene" width="960" height="632" aria-hidden="true" hidden></canvas>
+                <canvas id="yard" class="drawing" width="960" height="632" role="img" aria-label="墩头晒场院落" hidden></canvas>
+                <div id="pattern-view" class="pattern-view" hidden>
+                  <div class="pattern-display">
+                    <canvas id="pattern-art" width="640" height="500" tabindex="0"
+                            aria-label="布面构图，选中纹样后可用方向键移动"></canvas>
+                  </div>
+                  <div class="motif-tools" role="group" aria-label="纹样图层设置">
+                    <label class="motif-layer-label" for="motif-layer">图层
+                      <select id="motif-layer" disabled><option>还没有纹样</option></select>
+                    </label>
+                    <div class="motif-size">
+                      <label for="motif-size">大小 <output for="motif-size" id="motif-size-value">—</output></label>
+                      <input type="range" id="motif-size" min="10" max="100" value="34" disabled>
+                    </div>
+                    <div class="motif-order">
+                      <button class="text-button" type="button" id="motif-lock" disabled>锁定图层</button>
+                      <button class="text-button" type="button" id="motif-top" disabled>置顶</button>
+                      <button class="text-button" type="button" id="motif-down" disabled>下移一层</button>
+                      <button class="text-button" type="button" id="motif-delete" disabled>删除</button>
+                    </div>
+                  </div>
+                </div>
+                <canvas id="postcard" width="1080" height="1320" role="img" aria-label="当前作品的明信片预览" hidden></canvas>
+                <canvas id="studio-preview" width="1080" height="850" role="img" aria-label="蓝布文创样机预览" hidden></canvas>
+              </div>
+            </div>
+            <div class="workshop-controls">
+              <div class="workshop-status">
+                <div class="status-title">
+                  <span id="cloth-swatch" aria-hidden="true"></span>
+                  <span id="phase-label">准备织布</span>
+                </div>
+                <p id="action-hint" role="status">正在读取作品进度。</p>
+              </div>
+              <div class="actions">
+                <button class="text-button reset" id="reset-button" type="button" disabled>重新织布</button>
+                <button class="text-button" id="finish-dye" type="button" hidden>去晒场</button>
+                <button class="text-button" id="studio-route" type="button" hidden>去文创设计</button>
+                <button class="primary-button" id="workshop-action" type="button" disabled>织入一行</button>
+              </div>
+            </div>
+            <noscript><p>请启用浏览器的 JavaScript 来体验织染。</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="workshop-opening" class="opening" aria-labelledby="opening-title" aria-describedby="opening-lead">
+    <div class="opening-layout">
+      <div class="opening-copy">
+        <p class="eyebrow"><span></span> 广东河源 · 和平墩头</p>
+        <h1 id="opening-title">墩头蓝</h1>
+        <p id="opening-lead">每一抹蓝，<br>都从绿开始。</p>
+        <form method="dialog">
+          <button class="primary-button" type="submit" autofocus>进入工坊</button>
+        </form>
+      </div>
+      <div class="opening-frame" aria-hidden="true">
+        <div class="opening-picture" id="opening-picture">
+          <canvas id="opening-vat" width="960" height="632"></canvas>
+          <canvas id="opening-threads" width="960" height="632"></canvas>
+        </div>
+        <div class="opening-steps">
+          <span data-opening-step="0">织布</span>
+          <span data-opening-step="1">浸染</span>
+          <span data-opening-step="2">氧化</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="knowledge-box" class="knowledge-box" aria-labelledby="knowledge-title" data-view="pouch">
+    <header class="knowledge-header">
+      <h2 id="knowledge-title">知识盲盒</h2>
+      <form method="dialog">
+        <button class="text-button knowledge-close" type="submit" aria-label="关闭知识盲盒">×</button>
+      </form>
+    </header>
+    <div class="knowledge-stage">
+      <button class="knowledge-pouch" id="knowledge-draw" type="button" data-face="pouch">
+        <img src="/assets/knowledge-pouch.png" width="640" height="640" alt="">
+        <span>打开锦囊</span>
+      </button>
+      <button class="knowledge-bookmark" id="knowledge-flip" type="button" data-face="cover" aria-label="翻看书签" hidden>
+        <span class="bookmark-number" id="bookmark-number"></span>
+        <span class="bookmark-name" aria-hidden="true">寻蓝记</span>
+        <span class="bookmark-action">翻看书签 <span aria-hidden="true">↻</span></span>
+      </button>
+      <article class="knowledge-page" id="knowledge-page" data-face="reading" aria-labelledby="knowledge-story-title" hidden>
+        <p class="knowledge-theme" id="knowledge-theme"></p>
+        <h3 id="knowledge-story-title" tabindex="-1"></h3>
+        <div id="knowledge-story"></div>
+        <div class="knowledge-details" id="knowledge-details" hidden></div>
+        <p class="knowledge-source" id="knowledge-source"></p>
+      </article>
+    </div>
+    <div class="knowledge-navigation" id="knowledge-navigation" hidden>
+      <button type="button" class="text-button" id="knowledge-front">看书签正面</button>
+      <button type="button" class="primary-button" id="knowledge-again">再抽一签</button>
+    </div>
+    <details class="knowledge-notes">
+      <summary>工坊与图片说明</summary>
+      <p>织布、浸染和晾晒均为简化演示。页面上的时长、色深百分比和三次浸染上限均为体验设置。</p>
+      <p>晾晒院落的插画参考了现场空晒场的构图和布匹搭过竹竿的方式。织机、晒场、染缸与坯布照片由项目提供。</p>
+      <ul>
+        <li><a href="/assets/yard.jpg" target="_blank" rel="noopener">查看空晒场照片</a></li>
+        <li><a href="/assets/drying-reference.jpg" target="_blank" rel="noopener">查看挂布照片</a></li>
+      </ul>
+    </details>
+  </dialog>
+</body>
+</html>

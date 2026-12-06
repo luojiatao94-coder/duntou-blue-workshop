@@ -1,0 +1,4 @@
+.workshop.sqlite3*
+__pycache__/
+.workshop-preview.log
+.taste-skill/
